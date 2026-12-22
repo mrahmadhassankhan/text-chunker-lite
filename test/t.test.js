@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import chunk, { chunkWithMeta } from '../index.js';
+const para = (w, n) => Array(n).fill(w).join(' ') + '.';
+test('short text one chunk', () => assert.deepEqual(chunk('Hello world.'), ['Hello world.']));
+test('empty', () => assert.deepEqual(chunk('  '), []));
+test('respects size', () => { const t = Array.from({ length: 12 }, (_, i) => para('word' + i, 40)).join('\n\n'); const c = chunk(t, { size: 300, overlap: 40 }); assert.ok(c.length > 3); assert.ok(c.every((x) => x.length <= 300), c.map((x) => x.length).join()); });
+test('no content lost', () => { const t = Array.from({ length: 30 }, (_, i) => `Sentence number ${i} is here.`).join(' '); const c = chunk(t, { size: 120, overlap: 0 }); const words = (s) => s.split(/\s+/).filter(Boolean); assert.deepEqual(words(c.join(' ')), words(t)); });
+test('overlap repeats text', () => { const t = Array.from({ length: 30 }, (_, i) => `Sentence number ${i} is here.`).join(' '); const c = chunk(t, { size: 120, overlap: 40 }); assert.ok(c.length > 2); const lastWord = c[0].split(' ').slice(-2).join(' '); assert.ok(c[1].includes(lastWord)); });
+test('giant word', () => { const c = chunk('a'.repeat(500), { size: 100, overlap: 0 }); assert.ok(c.every((x) => x.length <= 100)); assert.equal(c.join('').length, 500); });
+test('overlap>=size throws', () => assert.throws(() => chunk('x', { size: 10, overlap: 10 })));
+test('meta', () => { const m = chunkWithMeta('One. Two. Three. Four. Five. Six.', { size: 12, overlap: 0 }); assert.ok(m.length > 1); assert.equal(m[0].index, 0); assert.equal(m[0].start, 0); });

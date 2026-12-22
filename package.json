@@ -1,0 +1,18 @@
+{
+  "name": "text-chunker-lite",
+  "version": "1.0.0",
+  "description": "Split text into overlapping chunks for RAG and embeddings, on paragraph, sentence and word boundaries. Zero dependencies.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/t.test.js" },
+  "keywords": ["chunk","text-splitter","rag","embeddings","langchain","llm","overlap","ai"],
+  "author": "Ahmad Hassan Khan",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/mrahmadhassankhan/text-chunker-lite.git" },
+  "homepage": "https://github.com/mrahmadhassankhan/text-chunker-lite#readme",
+  "bugs": { "url": "https://github.com/mrahmadhassankhan/text-chunker-lite/issues" },
+  "engines": { "node": ">=18" }
+}
